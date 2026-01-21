@@ -1,83 +1,335 @@
 <x-layout>
     @section('title', 'Create Link')
     <style>
+        .create-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px 35px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: 15%;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .form-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .link-group {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .link-group:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+        }
+        .link-counter {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .remove-link-btn {
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: #ff4757;
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        .remove-link-btn:hover {
+            background: #ff3344;
+            transform: scale(1.1);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+        .form-control::placeholder {
+            color: #adb5bd;
+        }
+
+        /* Icon Picker Styles */
         .icon-picker-container {
             position: relative;
         }
         .icon-picker-btn {
             width: 100%;
-            padding: 10px 15px;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
             background: #fff;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             transition: all 0.2s;
         }
         .icon-picker-btn:hover {
-            border-color: #4361ee;
+            border-color: #667eea;
         }
         .icon-picker-btn i {
-            font-size: 20px;
-            color: #4361ee;
+            font-size: 22px;
+            color: #667eea;
+        }
+        .icon-picker-btn span:last-child {
+            color: #6c757d;
+            font-size: 15px;
         }
         .icon-picker-dropdown {
             position: absolute;
-            top: 100%;
+            top: calc(100% + 8px);
             left: 0;
             right: 0;
             background: #fff;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
             z-index: 1000;
-            max-height: 250px;
+            max-height: 280px;
             overflow-y: auto;
             display: none;
-            padding: 10px;
+            padding: 15px;
         }
         .icon-picker-dropdown.show {
             display: block;
+            animation: dropdownFadeIn 0.2s ease;
+        }
+        @keyframes dropdownFadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .icon-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
+            gap: 10px;
         }
         .icon-option {
-            padding: 12px;
+            padding: 14px;
             border: 2px solid transparent;
-            border-radius: 8px;
+            border-radius: 12px;
             cursor: pointer;
             text-align: center;
             transition: all 0.2s;
             background: #f8f9fa;
         }
         .icon-option:hover {
-            background: #e9ecef;
-            border-color: #4361ee;
+            background: #e8e9f5;
+            border-color: #667eea;
+            transform: scale(1.05);
         }
         .icon-option.selected {
-            background: #4361ee;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #fff;
-            border-color: #4361ee;
+            border-color: transparent;
         }
         .icon-option i {
-            font-size: 22px;
+            font-size: 24px;
         }
         .selected-icon-preview {
             font-size: 24px;
-            min-width: 30px;
+            min-width: 35px;
             text-align: center;
         }
-    </style>
-    <div class="container dynamic-links-wrapper">
-        <div class="form-container">
-            <h2 class="form-title">Add Your Links</h2>
 
-            <form action="{{ route('storeLink') }}" id="linksForm"  method="POST">
+        /* Add Link Button */
+        .add-link-btn {
+            width: 100%;
+            padding: 18px;
+            border: 2px dashed #667eea;
+            border-radius: 16px;
+            background: rgba(102, 126, 234, 0.05);
+            color: #667eea;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .add-link-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-style: solid;
+        }
+        .add-link-btn i {
+            font-size: 20px;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #fff;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+        }
+
+        /* Link Preview */
+        .link-preview {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #e8f4f8;
+            border-radius: 8px;
+            font-size: 13px;
+            display: none;
+        }
+        .link-preview.show {
+            display: block;
+        }
+        .link-preview a {
+            color: #667eea;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .link-preview a:hover {
+            text-decoration: underline;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            color: #fff;
+        }
+
+        /* Tips Section */
+        .tips-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        .tips-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tips-card h4 i {
+            color: #667eea;
+        }
+        .tips-card ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .tips-card ul li {
+            margin-bottom: 6px;
+        }
+    </style>
+
+    <div class="create-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <a href="{{ route('links') }}" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Links
+            </a>
+            <h1><i class="fa-solid fa-plus me-2"></i>Add New Links</h1>
+            <p>Create links to share with your audience</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <form action="{{ route('storeLink') }}" id="linksForm" method="POST">
                 @csrf
                 <div id="linksContainer">
                     <!-- Initial link group -->
@@ -85,18 +337,21 @@
                         <span class="link-counter">1</span>
 
                         <div class="mb-3">
-                            <label for="title1" class="form-label">Title</label>
-                            <input type="text"  class="form-control" id="title1" name="titles[]" placeholder="Enter link title" required>
-                            <div class="invalid-feedback">Please enter a title for your link.</div>
+                            <label for="title1" class="form-label">
+                                <i class="fa-solid fa-heading me-1"></i> Link Title
+                            </label>
+                            <input type="text" class="form-control" id="title1" name="titles[]" placeholder="e.g., My YouTube Channel" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Icon</label>
+                            <label class="form-label">
+                                <i class="fa-solid fa-icons me-1"></i> Icon
+                            </label>
                             <div class="icon-picker-container">
                                 <input type="hidden" name="icons[]" id="icon1" value="fa-link">
                                 <button type="button" class="icon-picker-btn" onclick="toggleIconPicker(this)">
                                     <span class="selected-icon-preview"><i class="fa-solid fa-link"></i></span>
-                                    <span>Select Icon</span>
+                                    <span>Select an icon</span>
                                 </button>
                                 <div class="icon-picker-dropdown">
                                     <div class="icon-grid">
@@ -130,9 +385,10 @@
                         </div>
 
                         <div class="mb-2">
-                            <label for="link1" class="form-label">Link URL</label>
+                            <label for="url1" class="form-label">
+                                <i class="fa-solid fa-link me-1"></i> URL
+                            </label>
                             <input type="url" class="form-control" id="url1" name="urls[]" placeholder="https://example.com" required>
-                            <div class="invalid-feedback">Please enter a valid URL (include https://).</div>
                         </div>
 
                         <div class="link-preview" id="preview1"></div>
@@ -140,19 +396,28 @@
                 </div>
 
                 <button type="button" class="add-link-btn" id="addLinkBtn">
-                    <i class="bi bi-plus-circle"></i> Add Another Link
+                    <i class="fa-solid fa-plus-circle"></i> Add Another Link
                 </button>
 
                 <div class="text-center">
-                    <button type="submit" class="btn btn-primary submit-btn">
-                        <i class="bi bi-check-circle me-2"></i>Save Links
+                    <button type="submit" class="btn submit-btn">
+                        <i class="fa-solid fa-check me-2"></i>Save All Links
                     </button>
                 </div>
             </form>
+
+            <!-- Tips Section -->
+            <div class="tips-card">
+                <h4><i class="fa-solid fa-lightbulb"></i> Pro Tips</h4>
+                <ul>
+                    <li>Use clear, descriptive titles for better engagement</li>
+                    <li>Choose icons that match your link content</li>
+                    <li>Add your most important links first</li>
+                    <li>You can add multiple links at once</li>
+                </ul>
+            </div>
         </div>
     </div>
-
-    <!-- Bootstrap JS Bundle with Popper -->
 
     <script>
         // Icon picker functions
@@ -170,18 +435,14 @@
             const preview = container.querySelector('.selected-icon-preview');
             const icon = option.dataset.icon;
 
-            // Update hidden input
             hiddenInput.value = icon;
 
-            // Update preview
             const iconClass = getIconClass(icon);
             preview.innerHTML = `<i class="${iconClass}"></i>`;
 
-            // Update selected state
             container.querySelectorAll('.icon-option').forEach(opt => opt.classList.remove('selected'));
             option.classList.add('selected');
 
-            // Close dropdown
             container.querySelector('.icon-picker-dropdown').classList.remove('show');
         }
 
@@ -200,12 +461,14 @@
         function getIconPickerHTML(counter) {
             return `
                 <div class="mb-3">
-                    <label class="form-label">Icon</label>
+                    <label class="form-label">
+                        <i class="fa-solid fa-icons me-1"></i> Icon
+                    </label>
                     <div class="icon-picker-container">
                         <input type="hidden" name="icons[]" id="icon${counter}" value="fa-link">
                         <button type="button" class="icon-picker-btn" onclick="toggleIconPicker(this)">
                             <span class="selected-icon-preview"><i class="fa-solid fa-link"></i></span>
-                            <span>Select Icon</span>
+                            <span>Select an icon</span>
                         </button>
                         <div class="icon-picker-dropdown">
                             <div class="icon-grid">
@@ -243,10 +506,8 @@
         document.addEventListener('DOMContentLoaded', function () {
             const linksContainer = document.getElementById('linksContainer');
             const addLinkBtn = document.getElementById('addLinkBtn');
-            const form = document.getElementById('linksForm');
             let linkCounter = 1;
 
-            // Function to add new link fields
             function addLinkFields() {
                 linkCounter++;
 
@@ -255,80 +516,72 @@
                 linkGroup.dataset.index = linkCounter;
 
                 linkGroup.innerHTML = `
-                <span class="link-counter">${linkCounter}</span>
-                <button type="button" class="remove-link-btn" onclick="removeLink(this)">
-                    <i class="bi bi-x-circle"></i>
-                </button>
+                    <span class="link-counter">${linkCounter}</span>
+                    <button type="button" class="remove-link-btn" onclick="removeLink(this)">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
 
-                <div class="mb-3">
-                    <label for="title${linkCounter}" class="form-label">Title</label>
-                    <input type="text" class="form-control" id="title${linkCounter}" name="titles[]" placeholder="Enter link title" required>
-                    <div class="invalid-feedback">Please enter a title for your link.</div>
-                </div>
+                    <div class="mb-3">
+                        <label for="title${linkCounter}" class="form-label">
+                            <i class="fa-solid fa-heading me-1"></i> Link Title
+                        </label>
+                        <input type="text" class="form-control" id="title${linkCounter}" name="titles[]" placeholder="e.g., My YouTube Channel" required>
+                    </div>
 
-                ${getIconPickerHTML(linkCounter)}
+                    ${getIconPickerHTML(linkCounter)}
 
-                <div class="mb-2">
-                    <label for="link${linkCounter}" class="form-label">Link URL</label>
-                    <input type="url" class="form-control" id="url${linkCounter}" name="urls[]" placeholder="https://example.com" required>
-                    <div class="invalid-feedback">Please enter a valid URL (include https://).</div>
-                </div>
+                    <div class="mb-2">
+                        <label for="url${linkCounter}" class="form-label">
+                            <i class="fa-solid fa-link me-1"></i> URL
+                        </label>
+                        <input type="url" class="form-control" id="url${linkCounter}" name="urls[]" placeholder="https://example.com" required>
+                    </div>
 
-                <div class="link-preview" id="preview${linkCounter}"></div>
-            `;
+                    <div class="link-preview" id="preview${linkCounter}"></div>
+                `;
 
                 linksContainer.appendChild(linkGroup);
 
-                // Add event listener for the new URL input
                 const newLinkInput = document.getElementById(`url${linkCounter}`);
                 newLinkInput.addEventListener('input', function () {
                     updateLinkPreview(this);
                 });
 
-                // Focus on the new title input
                 document.getElementById(`title${linkCounter}`).focus();
             }
 
-            // Function to remove link fields
             window.removeLink = function (button) {
                 const linkGroup = button.closest('.link-group');
                 linkGroup.remove();
 
-                // Update the counters
                 const linkGroups = document.querySelectorAll('.link-group');
                 linkGroups.forEach((group, index) => {
                     group.querySelector('.link-counter').textContent = index + 1;
                     group.dataset.index = index + 1;
                 });
 
-                // Update the overall link counter
                 linkCounter = linkGroups.length;
             };
 
-            // Function to update link preview
             function updateLinkPreview(input) {
                 const previewElement = input.closest('.link-group').querySelector('.link-preview');
                 const url = input.value.trim();
                 if (url.startsWith('https://') || url.startsWith('http://')) {
-                    previewElement.innerHTML = `<a href="${url}" target="_blank">${url}</a>`;
+                    previewElement.innerHTML = `<i class="fa-solid fa-external-link me-2"></i><a href="${url}" target="_blank">${url}</a>`;
+                    previewElement.classList.add('show');
                 } else {
                     previewElement.innerHTML = '';
+                    previewElement.classList.remove('show');
                 }
             }
 
-            // Initial link preview setup
             document.querySelectorAll('.link-group input[type="url"]').forEach(linkInput => {
                 linkInput.addEventListener('input', function () {
                     updateLinkPreview(this);
                 });
             });
 
-            // Add new link on button click
             addLinkBtn.addEventListener('click', addLinkFields);
-
-
         });
     </script>
-
-
 </x-layout>
