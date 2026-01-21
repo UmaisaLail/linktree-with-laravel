@@ -19,8 +19,8 @@
                         <form action=" {{ route('loginUser') }}" method="post">
                             @csrf
                             <div class="form-group">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" name="email" class="form-control" id="email" placeholder="Enter your email" required>
+                                <label for="login" class="form-label">Username or Email</label>
+                                <input type="text" name="login" class="form-control" id="login" placeholder="Enter your username or email" required>
                             </div>
                             <div class="form-group">
                                 <label for="password" class="form-label">Password</label>

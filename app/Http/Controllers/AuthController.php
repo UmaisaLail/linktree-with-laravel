@@ -13,8 +13,14 @@ class AuthController extends Controller
         return view('login');
     }
     public function loginUser(LoginUserRequest $request){
-        $credentials = $request->validated();
-        if(auth()->attempt($credentials)){
+        $data = $request->validated();
+        $login = $data['login'];
+        $password = $data['password'];
+
+        // Check if login is email or username
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        if(auth()->attempt([$field => $login, 'password' => $password])){
             return redirect()->route('dashboard');
         }
         return back()->with(['error' => 'Invalid Credentials!!!']);
