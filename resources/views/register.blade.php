@@ -20,7 +20,11 @@
                     </div>
                     <div class="form-group">
                         <label for="username" class="form-label">User Name</label>
-                        <input type="text" name="username" class="form-control" id="username" placeholder="Enter your username" required>
+                        <div class="input-group">
+                            <span class="input-group-text">@</span>
+                            <input type="text" name="username" class="form-control" id="username" placeholder="Enter your username" required>
+                        </div>
+                        <small id="username-feedback" class="form-text"></small>
                         @error('username')
                         <span class="alert text-danger">{{ $message }}</span>
                         @enderror
@@ -52,4 +56,54 @@
     </div>
 </div>
 </div>
+<script>
+document.getElementById('username').addEventListener('input', function(e) {
+    let username = e.target.value;
+    const feedback = document.getElementById('username-feedback');
+    const input = e.target;
+
+    // Remove spaces
+    username = username.replace(/\s/g, '');
+    e.target.value = username;
+
+    // Check for invalid characters
+    if (username && !/^[a-zA-Z0-9_-]+$/.test(username)) {
+        feedback.textContent = 'Only letters, numbers, dashes and underscores allowed';
+        feedback.className = 'form-text text-danger';
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+        return;
+    }
+
+    if (username.length < 3) {
+        feedback.textContent = '';
+        input.classList.remove('is-valid', 'is-invalid');
+        return;
+    }
+
+    // Check availability
+    fetch('{{ route("check.username") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+        },
+        body: JSON.stringify({ username: username })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.available) {
+            feedback.textContent = '✓ Username is available';
+            feedback.className = 'form-text text-success';
+            input.classList.remove('is-invalid');
+            input.classList.add('is-valid');
+        } else {
+            feedback.textContent = '✗ Username is already taken';
+            feedback.className = 'form-text text-danger';
+            input.classList.add('is-invalid');
+            input.classList.remove('is-valid');
+        }
+    });
+});
+</script>
 </x-guest>

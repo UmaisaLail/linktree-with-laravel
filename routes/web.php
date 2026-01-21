@@ -13,6 +13,7 @@ Route::controller(AuthController::class)->group(function(){
     Route::post('/register', 'registerUser')->name('registerUser');;
     Route::post('/login', 'loginUser')->name('loginUser');;
     Route::get('/logout', 'logout')->name('logout');
+    Route::post('/check-username', 'checkUsername')->name('check.username');
 });
 Route::controller(SocialController::class)->group(function () {
     Route::get('/login/google', 'redirectToGoggle')->name('login.google');

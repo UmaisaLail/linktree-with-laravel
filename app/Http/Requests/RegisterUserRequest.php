@@ -22,9 +22,17 @@ class RegisterUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => 'required|string|unique:users,username',
+            'username' => 'required|string|alpha_dash|unique:users,username',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|confirmed|min:8',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'username.alpha_dash' => 'Username can only contain letters, numbers, dashes and underscores (no spaces).',
+            'username.unique' => 'This username is already taken.',
         ];
     }
 }

@@ -33,4 +33,10 @@ class AuthController extends Controller
         auth()->logout();
         return redirect()->route('login');
     }
+
+    public function checkUsername(Request $request){
+        $username = $request->username;
+        $exists = User::where('username', $username)->exists();
+        return response()->json(['available' => !$exists]);
+    }
 }
