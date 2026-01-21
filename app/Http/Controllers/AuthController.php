@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\LoginUserRequest;
+use App\Http\Requests\RegisterUserRequest;
+use App\Models\User;
+use Illuminate\Http\Request;
+
+class AuthController extends Controller
+{
+    public function login(){
+        return view('login');
+    }
+    public function loginUser(LoginUserRequest $request){
+        $credentials = $request->validated();
+        if(auth()->attempt($credentials)){
+            return redirect()->route('dashboard');
+        }
+        return back()->with(['error' => 'Invalid Credentials!!!']);
+    }
+    public function register(){
+        return view('register');
+    }
+    public function registerUser(RegisterUserRequest $request){
+        $data = $request->validated();
+        $user = User::create($data);
+        auth()->login($user);
+        return redirect()->route('profile');
+
+    }
+    public function logout(){
+        auth()->logout();
+        return redirect()->route('login');
+    }
+}

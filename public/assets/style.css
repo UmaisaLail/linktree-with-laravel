@@ -1,0 +1,561 @@
+.login-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    margin: 0;
+}
+.login-container .container-fluid {
+    padding: 0;
+}
+.login-container .row {
+    margin: 0;
+    height: 100vh;
+}
+.login-container .form-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px 0 0 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+    margin: auto;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.login-container .form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 0.65rem;
+    transition: all 0.3s ease;
+}
+
+.login-container .form-control:focus {
+    border-color: black;
+    box-shadow: none;
+    outline: none;
+}
+.login-container .form-label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+.login-container .btn-primary {
+    background: linear-gradient(45deg, #007bff, #00b4db);
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem;
+    width: 100%;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.login-container .btn-primary:hover {
+    background: linear-gradient(45deg, #0056b3, #0098b8);
+    transform: translateY(-2px);
+}
+.login-container .text-muted a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+.login-container .text-muted a:hover {
+    text-decoration: underline;
+}
+.login-container .form-group {
+    margin-bottom: 1rem;
+}
+.login-container h1 {
+    color: #333;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+.login-container .icon {
+    border: 1px solid #ced4da;
+    padding: 0.65rem;
+    font-size: 1rem;
+    color: black;
+    margin-right: 0.5rem;
+}
+.login-container .icon:hover {
+    background-color: #0a0a0a;
+    color: white;
+    cursor: pointer;
+}
+.login-container .form-check-label {}
+.login-container .text-muted {
+    font-size: 0.9rem;
+}
+.login-container .background-container {
+    width: 100%;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0 15px 15px 0;
+    overflow: hidden;
+}
+.login-container .banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media (max-width: 767px) {
+    .login-container .background-container {
+        display: none;
+    }
+    .login-container .form-container {
+        border-radius: 15px;
+        margin: 1rem;
+        height: auto;
+        min-height: 500px;
+    }
+    .login-container .row {
+        height: auto;
+    }
+}
+@media (min-width: 768px) {
+    .login-container .form-col, .image-col {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+
+
+/* profile form start*/
+.profile-form{
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 40px 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-form .form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+    padding: 40px;
+}
+
+.profile-form .form-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-weight: 700;
+}
+
+.profile-form .form-subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #6c757d;
+}
+
+.profile-form .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    color: #444;
+}
+
+.profile-form .form-label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.profile-form .form-control, .form-select {
+    border-radius: 10px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.profile-form .form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(130, 138, 255, 0.2);
+    border-color: #828aff;
+}
+
+.profile-form .profile-upload {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-form .profile-preview {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: #adb5bd;
+    margin: 0 auto 20px;
+}
+
+.profile-form.upload-btn {
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-weight: 600;
+    background-color: #f8f9fa;
+    color: #495057;
+    border: 1px dashed #ced4da;
+    transition: all 0.3s ease;
+}
+
+.profile-form .upload-btn:hover {
+    background-color: #e9ecef;
+}
+
+.profile-form .social-input {
+    position: relative;
+}
+
+.profile-form .social-icon {
+    position: absolute;
+    left: 15px;
+    top: 12px;
+    font-size: 20px;
+}
+
+.profile-form .social-input .form-control {
+    padding-left: 45px;
+}
+
+.profile-form .facebook-icon {
+    color: #3b5998;
+}
+
+.profile-form .twitter-icon {
+    color: #1da1f2;
+}
+
+.profile-form .instagram-icon {
+    color: #e1306c;
+}
+
+.profile-form .linkedin-icon {
+    color: #0077b5;
+}
+
+.profile-form  .github-icon {
+    color: #333;
+}
+
+.profile-form .submit-btn {
+    border-radius: 30px;
+    padding: 12px 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background-color: #6c5ce7;
+    border-color: #6c5ce7;
+}
+
+.profile-form  .submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background-color: #5b4bc9;
+    border-color: #5b4bc9;
+}
+
+.profile-form  .form-text {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.profile-form  .required-field::after {
+    content: "*";
+    color: #dc3545;
+    margin-left: 4px;
+}
+
+.profile-form  .form-section {
+    margin-bottom: 40px;
+}
+
+.profile-form .form-check-input:checked {
+    background-color: #6c5ce7;
+    border-color: #6c5ce7;
+}
+/* profile form end*/
+/*profile view start*/
+.profile-container {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-container .profile-card {
+    max-width: 450px;
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.profile-container  .profile-card:hover {
+    transform: translateY(-5px);
+}
+
+.profile-container .profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.profile-container  .profile-image:hover {
+    transform: scale(1.05);
+}
+
+.profile-container  .profile-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.profile-container  .profile-title {
+    color: #6c757d;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+
+.profile-container .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.profile-container .social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.profile-container .social-icon:hover {
+    transform: translateY(-5px);
+}
+
+.profile-container .facebook {
+    background: #3b5998;
+}
+
+.profile-container .twitter {
+    background: #1da1f2;
+}
+
+.profile-container .instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.profile-container .linkedin {
+    background: #0077b5;
+}
+
+.profile-container .github {
+    background: #333;
+}
+
+.profile-container .contact-btn {
+    margin-top: 25px;
+    border-radius: 30px;
+    padding: 10px 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.profile-container .contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+/*profile view end*/
+/* All styles are now scoped with the dynamic-links-wrapper class */
+.dynamic-links-wrapper {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dynamic-links-wrapper .form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.dynamic-links-wrapper .form-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-weight: 600;
+}
+
+.dynamic-links-wrapper .link-group {
+    position: relative;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.dynamic-links-wrapper .link-group:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.dynamic-links-wrapper .link-group .form-label {
+    font-weight: 500;
+    color: #555;
+}
+
+.dynamic-links-wrapper .link-group .form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.dynamic-links-wrapper .link-group .form-control:focus {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    border-color: #0d6efd;
+}
+
+.dynamic-links-wrapper .add-link-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    border: 2px dashed #ddd;
+    color: #6c757d;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.dynamic-links-wrapper .add-link-btn:hover {
+    background-color: #e9ecef;
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+.dynamic-links-wrapper .add-link-btn i {
+    margin-right: 8px;
+}
+
+.dynamic-links-wrapper .submit-btn {
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.dynamic-links-wrapper .remove-link-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.2s ease;
+}
+
+.dynamic-links-wrapper .remove-link-btn:hover {
+    opacity: 1;
+}
+
+.dynamic-links-wrapper .form-text {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.dynamic-links-wrapper .link-counter {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #0d6efd;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dynamic-links-wrapper .link-preview {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.dynamic-links-wrapper .link-preview a {
+    color: #0d6efd;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.dynamic-links-wrapper .link-preview a:hover {
+    text-decoration: underline;
+}
+
+.dynamic-links-wrapper .invalid-feedback {
+    display: none;
+    font-size: 13px;
+    color: #dc3545;
+    margin-top: 5px;
+}
+
+.dynamic-links-wrapper .is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+.dynamic-links-wrapper .is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.dynamic-links-wrapper .is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+}
