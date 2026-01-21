@@ -8,6 +8,8 @@ class DashboardController extends Controller
 {
     public function index(){
         $user = auth()->user();
-        return view('dashboard', compact('user'));
+        $user->load('links');
+        $totalLinks = $user->links->count();
+        return view('dashboard', compact('user', 'totalLinks'));
     }
 }
