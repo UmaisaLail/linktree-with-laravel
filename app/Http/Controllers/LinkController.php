@@ -35,8 +35,10 @@ class LinkController extends Controller
         $data = $request->validate([
             'titles' => 'required|array',
             'urls' => 'required|array',
+            'icons' => 'nullable|array',
             'titles.*' => 'required|string|max:255',
             'urls.*' => 'required|url|max:255',
+            'icons.*' => 'nullable|string|max:50',
         ]);
 
         // Get the authenticated user
@@ -47,6 +49,7 @@ class LinkController extends Controller
             Link::create([
                 'title' => $title,
                 'url' => $data['urls'][$index],
+                'icon' => $data['icons'][$index] ?? 'fa-link',
                 'user_id' => $user->id,
             ]);
         }
@@ -81,7 +84,9 @@ class LinkController extends Controller
         $data = $request->validate([
             'title' => 'required',
             'url' => 'required',
+            'icon' => 'nullable|string|max:50',
         ]);
+        $data['icon'] = $data['icon'] ?? 'fa-link';
         $link->update($data);
         return redirect()->route('links')->with('success', 'Link updated successfully!');
     }

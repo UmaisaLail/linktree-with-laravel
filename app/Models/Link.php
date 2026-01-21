@@ -9,7 +9,8 @@ class Link extends Model
     protected $fillable = [
         'title',
         'user_id',
-        'url'
+        'url',
+        'icon'
     ];
 
     public function user(){
