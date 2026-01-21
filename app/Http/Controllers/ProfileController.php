@@ -23,6 +23,11 @@ class ProfileController extends Controller
             'website' => 'nullable',
 
         ]);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('profiles', 'public');
+        }
+
         $user = User::find($id);
         $user->update($data);
         return redirect()->route('dashboard');
