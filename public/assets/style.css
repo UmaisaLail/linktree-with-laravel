@@ -363,13 +363,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: white !important;
     font-size: 20px;
     transition: all 0.3s ease;
+    text-decoration: none;
 }
 
 .profile-container .social-icon:hover {
     transform: translateY(-5px);
+    color: white !important;
+}
+
+.profile-container .social-icon i {
+    color: white !important;
 }
 
 .profile-container .facebook {
@@ -390,6 +396,14 @@
 
 .profile-container .github {
     background: #333;
+}
+
+.profile-container .social-icon.whatsapp {
+    background: #25D366 !important;
+}
+
+.profile-container .social-icon.website {
+    background: #6c5ce7 !important;
 }
 
 .profile-container .contact-btn {

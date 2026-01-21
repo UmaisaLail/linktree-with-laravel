@@ -21,6 +21,7 @@ class ProfileController extends Controller
             'linkedin' => 'nullable',
             'github' => 'nullable',
             'website' => 'nullable',
+            'whatsapp' => 'nullable',
 
         ]);
 

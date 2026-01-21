@@ -3,7 +3,9 @@
     "allow": [
       "Bash(php artisan storage:link:*)",
       "Bash(dir:*)",
-      "Bash(findstr:*)"
+      "Bash(findstr:*)",
+      "Bash(php artisan make:migration:*)",
+      "Bash(php artisan migrate:*)"
     ]
   }
 }

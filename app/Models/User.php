@@ -29,6 +29,7 @@ class User extends Authenticatable
         'linkedin',
         'github',
         'website',
+        'whatsapp',
         'google_id',
     ];
 

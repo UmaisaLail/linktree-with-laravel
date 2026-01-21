@@ -87,6 +87,13 @@
                                     <input type="url" name="website" class="form-control" id="website" placeholder="Your website URL" value="{{ $user->website }}">
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <label for="whatsapp" class="form-label">WhatsApp</label>
+                                <div class="social-input">
+                                    <i class="bi bi-whatsapp social-icon" style="color: #25D366;"></i>
+                                    <input type="text" name="whatsapp" class="form-control" id="whatsapp" placeholder="WhatsApp number (e.g., +1234567890)" value="{{ $user->whatsapp }}">
+                                </div>
+                            </div>
                         </div>
                     </div>
 
