@@ -39,6 +39,9 @@ Route::group(['middleware' => ['auth']], function () {
     Route::put('/updateLink/{id}', [LinkController::class, 'update'])->name('updateLink');
     Route::get('/deleteLink/{id}', [LinkController::class, 'destroy'])->name('destroy.link');
 
+//    templates
+    Route::get('/templates', [ProfileController::class, 'templates'])->name('templates');
+    Route::post('/templates/update', [ProfileController::class, 'updateTemplate'])->name('template.update');
 
 });
     Route::get('/{username}', [ProfileController::class, 'profile'])->name('profile.view');

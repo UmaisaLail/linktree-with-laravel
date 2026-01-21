@@ -47,4 +47,18 @@ class ProfileController extends Controller
         $user->load('links');
         return view('profile', compact('user'));
     }
+
+    public function templates(){
+        $user = auth()->user();
+        return view('profile.templates', compact('user'));
+    }
+
+    public function updateTemplate(Request $request){
+        $data = $request->validate([
+            'template' => 'required|string|in:default,gradient,dark,minimal,neon,glassmorphism'
+        ]);
+
+        auth()->user()->update($data);
+        return redirect()->back()->with('success', 'Template updated successfully!');
+    }
 }

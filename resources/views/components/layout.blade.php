@@ -686,6 +686,12 @@ w<!DOCTYPE html>
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="{{ route('templates') }}" class="nav-link">
+                        <i class="bi bi-palette"></i>
+                        <span class="nav-text">Templates</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="#" class="nav-link">
                         <i class="bi bi-receipt-cutoff"></i>
                         <span class="nav-text">Billing</span>
