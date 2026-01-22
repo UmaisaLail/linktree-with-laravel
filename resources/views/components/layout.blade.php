@@ -1,10 +1,10 @@
-w<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @yield('title', 'Link Tree')
-    <link rel="stylesheet" href="{{asset('assets/style.css')}}">
+    <title>@yield('title', 'Link Tree')</title>
+    <link rel="stylesheet" href="{{asset('assets/style.css')}}?v={{time()}}">
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -668,25 +668,25 @@ w<!DOCTYPE html>
             <div class="nav-section-title">Main</div>
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a href="{{route('dashboard')}}" class="nav-link active">
+                    <a href="{{route('dashboard')}}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }} nav-link">
                         <i class="bi bi-speedometer2"></i>
                         <span class="nav-text">Dashboard</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ route('links') }}" class="nav-link">
+                    <a href="{{ route('links') }}" class="{{ request()->routeIs('links') ? 'active' : '' }} nav-link">
                         <i class="bi bi-link-45deg"></i>
                         <span class="nav-text">Add Links</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ route('profile.admin.view') }}" class="nav-link">
+                    <a href="{{ route('profile.admin.view') }}" class="{{ request()->routeIs('profile.admin.view') ? 'active' : '' }} nav-link">
                         <i class="bi bi-person-square"></i>
                         <span class="nav-text">Profile</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ route('templates') }}" class="nav-link">
+                    <a href="{{ route('templates') }}" class="{{ request()->routeIs('templates') ? 'active' : '' }} nav-link">
                         <i class="bi bi-palette"></i>
                         <span class="nav-text">Templates</span>
                     </a>
@@ -774,5 +774,5 @@ w<!DOCTYPE html>
         });
     });
 </script>
-</body>r
+</body>
 </html>

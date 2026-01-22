@@ -182,7 +182,7 @@
                 <h1 class="fw-bold mb-1">Choose Your Template</h1>
                 <p class="text-muted mb-0">Select a template for your public profile</p>
             </div>
-            <a href="{{ route('profile', auth()->user()->username) }}" target="_blank" class="btn btn-outline-primary">
+            <a href="{{ route('profile.view', auth()->user()->username) }}" target="_blank" class="btn btn-outline-primary">
                 <i class="fa-solid fa-eye me-2"></i>Preview Profile
             </a>
         </div>
